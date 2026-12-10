@@ -22,14 +22,14 @@ const App = () => {
     })
 
     gsap.to(".b-1", {
-      top: 140,
+      top: 235,
       delay: 0.1,
       duration: 2,
       ease: "Expo.easeInOut",
     })
 
     gsap.to(".b-2", {
-      top: 65,
+      top: 55,
       duration: 2,
       delay: 0.1,
       ease: "Expo.easeInOut",
@@ -67,7 +67,7 @@ const App = () => {
     })
 
     gsap.to(".character", {
-      top: -120,
+      top: -150,
       delay: 0.8,
       duration: 1.4,
       ease: "Expo.easeInOut",
@@ -76,13 +76,13 @@ const App = () => {
 
     gsap.to(".spider-text", {
       delay: 0.2,
-      top: -16,
+      top: -46,
       duration: 1.4,
       ease: "Expo.easeInOut",
     })
     gsap.to(".man-text", {
       delay: 0.2,
-      top: -22,
+      top: -48,
       duration: 1.4,
       ease: "Expo.easeInOut",
     })
@@ -228,23 +228,23 @@ const App = () => {
 
         </div>
 
-        <div className="b-1 absolute inset-0 z-[10] w-full h-full top-140 -left-6 ">
+        <div className="b-1 absolute inset-0 z-[10] w-full h-full top-180 left-6 scale-112">
           <img className="w-full object-cover" src="./b-1.png" alt="" />
         </div>
 
-        <div className="character absolute inset-0 z-[9] w-full h-full top-120 left-6 flex items-center justify-center">
-          <img className="w-[305px] h-[195px]  object-cover" src="./main-big-n.png" alt="" />
+        <div className="character absolute inset-0 z-[9] w-full h-full top-120 flex items-center justify-center ">
+          <img className="h-[165px]  object-cover" src="./main-big-n.png" alt="" />
         </div>
 
-        <div className="spider-text absolute inset-0 z-[8] w-full h-full -top-70 right-3">
-          <img className="w-full h-screen object-cover" src="./spider-text.png" alt="" />
+        <div className="spider-text absolute inset-0 z-[8] w-full h-full -top-70 -left-7">
+          <img className="w-full h-screen object-cover" src="./txt1.png" alt="" />
         </div>
 
-        <div className="man-text absolute inset-0 z-[8] w-full h-full top-140 right-3">
-          <img className="w-full h-screen object-cover" src="./man-text-n.png" alt="" />
+        <div className="man-text absolute inset-0 z-[8] w-full h-full top-140 -left-7">
+          <img className="w-full h-screen object-cover " src="./text2.png" alt="" />
         </div>
 
-        <div className="b-2 absolute left-34 top-140 z-[8] w-full h-full">
+        <div className="b-2 absolute left-48 top-140 z-[8] w-full h-full">
           <img className="w-full h-screen object-cover" src="./b-2.png" alt="" />
         </div>
 
