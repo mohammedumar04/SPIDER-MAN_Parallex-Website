@@ -91,13 +91,23 @@ const App = () => {
 
   const main = useRef(null)
 
+  const handleClick = (e) => {
+  const rect = main.current.getBoundingClientRect();
+
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+
+  console.log(`X: ${x.toFixed(0)}, Y: ${y.toFixed(0)}`);
+};
+  
+
   useGSAP(() => {
 
-    // let previousSide = null;
-
     gsap.set(".b-1 img, .b-2 img, .b-3 img, .b-6 img, .b-7 img,.character img", {
-      filter: "brightness(1)",
+      filter: "brightness(1) contrast(1)",
     });
+
+    
 
     const handleMouseMove = (e) => {
       const xMove = (e.clientX / window.innerWidth - 0.5)
@@ -105,8 +115,8 @@ const App = () => {
 
       const isRight = e.clientX > window.innerWidth / 2;
   
-      gsap.to(
-          ".b-2 img,.b-7 img",
+        gsap.to(
+          ".b-2 img",
           {
             filter: `brightness(${isRight ? 0.65 : 1})`,
             duration: 0.8,
@@ -116,9 +126,9 @@ const App = () => {
         );
 
         gsap.to(
-          ".b-3 img,.b-6 img",
+          ".b-3 img",
           {
-            filter: `brightness(${isRight ? 0.75 : 1})`,
+            filter: `contrast(${isRight ? 0.89 : 1}`,
             duration: 0.8,
             ease: "power1.out",
             overwrite: "auto",
@@ -126,7 +136,17 @@ const App = () => {
         );
 
         gsap.to(
-          ".b-1 img,.character img",
+          ".b-6 img,.b-7 img",
+          {
+            filter: `brightness(${isRight ? 0.96 : 1}) contrast(${isRight ? 0.98 : 1}`,
+            duration: 0.8,
+            ease: "power1.out",
+            overwrite: "auto",
+          }
+        );
+
+        gsap.to(
+          ".b-1 img",
           {
             filter: `brightness(${isRight ? 0.85 : 1})`,
             duration: 0.8,
@@ -210,7 +230,7 @@ const App = () => {
 
   return (
 
-    <div className="main w-full h-screen staturation-10" ref={main}>
+    <div className="main w-full h-screen staturation-10" ref={main} >
       <div className="relative w-full h-full overflow-hidden">
 
         <div className="sky scale-107">
@@ -230,6 +250,7 @@ const App = () => {
 
         <div className="b-1 absolute inset-0 z-[10] w-full h-full top-180 left-6 scale-112">
           <img className="w-full object-cover" src="./b-1.png" alt="" />
+          <div className="b-1-hover absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1/5 h-1/5 z-[50] cursor-pointer"></div>
         </div>
 
         <div className="character absolute inset-0 z-[9] w-full h-full top-120 flex items-center justify-center ">
